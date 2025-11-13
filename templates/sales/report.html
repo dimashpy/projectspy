@@ -1,0 +1,72 @@
+{% extends "sales/base.html" %}
+
+{% block title %}Отчёт по продажам{% endblock %}
+
+{% block content %}
+<div class="container">
+       <h2>Отчёт по продажам</h2>
+
+    <!-- Суммарные продажи по городам -->
+    <section>
+        <h3>Суммарные продажи по городам</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Город</th>
+                    <th>Сумма продаж</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in city_sales %}
+                <tr>
+                    <td>{{ row.city }}</td>
+                    <td>{{ row.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Топ-5 продуктов по продажам -->
+    <section>
+        <h3>Топ-5 продуктов по продажам</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Вид продукта</th>
+                    <th>Сумма продаж</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in top_products %}
+                <tr>
+                    <td>{{ row.product }}</td>
+                    <td>{{ row.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Продажи по месяцам -->
+    <section>
+        <h3>Продажи по месяцам</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Месяц</th>
+                    <th>Сумма продаж</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in monthly %}
+                <tr>
+                    <td>{{ row.month }}</td>
+                    <td>{{ row.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</div>
+{% endblock %}
